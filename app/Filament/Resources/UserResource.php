@@ -23,7 +23,8 @@ class UserResource extends Resource
     protected static ?string $model = User::class;
 
     //protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationIcon = 'heroicon-o-user-group';
+    protected static ?string $navigationIcon = 'heroicon-o-cog';
+    
 
     public static function form(Form $form): Form
     {
@@ -36,11 +37,13 @@ class UserResource extends Resource
                 TextInput::make('email')
                     ->email()
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->unique(ignoreRecord: true),
 
                 TextInput::make('password')
                     ->password()
                     ->required()
+                    ->minLength(6)
                     ->dehydrateStateUsing(fn ($state) => bcrypt($state)),
             ]);
     }
@@ -51,7 +54,9 @@ class UserResource extends Resource
             ->columns([
                 TextColumn::make('name')->label('Nama'),
                 TextColumn::make('email')->label('Email'),
-                TextColumn::make('created_at')->label('Tanggal'),
+                TextColumn::make('created_at')
+                ->label('Tanggal')
+                ->dateTime(),
             ])
             ->filters([
                 //
